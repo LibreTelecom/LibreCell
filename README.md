@@ -183,3 +183,9 @@ AMC falls back to QPSK–256-QAM. LPI/VLP power limits make 6 GHz cells small.
 * **Regulation.** Transmitting at 5925–7125 MHz must follow local rules: LPI/VLP
   power limits, AFC for Standard Power, and type approval for the device. Before
   over-the-air tests, use a shielded box/cable setup or get a test licence.
+
+## License
+
+LibreCell is licensed under the [Apache License 2.0](LICENSE). You may use, modify
+and distribute it, commercially or not, including in networks you operate. The
+license also grants a patent licence from contributors.
