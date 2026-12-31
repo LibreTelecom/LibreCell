@@ -15,6 +15,41 @@ and an operator can add as many of each as needed.
 python3 -m librecell demo          # core + 2 cells + 3 UEs + Wi-Fi interferer, WebUI at http://127.0.0.1:8080/?token=…
 ```
 
+## Project status: proof of concept
+
+> **LibreCell is a proof of concept.** The protocol and its reference software
+> work in simulation. It is **not** a product that runs in real time on radio
+> hardware. Do not deploy it on a live network.
+
+**Working and tested (in software):**
+
+* The whole protocol stack runs end to end in the simulator: cell search, attach,
+  encryption, LBT, AMC up to 4096-QAM, LDPC + CBG HARQ, MU-MIMO, carrier
+  aggregation and make-before-break handover.
+* Voice calls and SMS run between devices over the simulated radio, with a
+  priority channel for voice while bulk data is running.
+* SIP trunk and SS7 (M3UA/ISUP/MAP) code is tested against local test peers and
+  between two LibreCell cores.
+* The SDR signal chain (frame build, sync, CFO correction, decoding) is tested in
+  software loopback.
+* 41 automated tests pass: `python3 -m unittest discover -s tests -t .`
+
+**Not done yet / theoretical:**
+
+* **No real hardware test.** The SDR path has never run on a real SDR board.
+* **No real time.** The PHY is pure Python; one slot takes 50–250 ms of CPU against
+  125 µs of air time. A real base station needs a C/FPGA PHY.
+* **Speed figures are theoretical peaks** from a TS 38.306-style formula (see
+  [Speed](#speed)), not measurements.
+* **No real interconnect test.** SIP and SS7 have not been tested against a real
+  ITSP, STP or operator.
+* **No security review.** The Noise IK attach and the credential system have not
+  been reviewed by an independent expert.
+
+**Help wanted:** a real-time PHY in C/Rust or on FPGA, tests on SDR hardware
+(bladeRF, USRP), interop tests with real SIP/SS7 networks, and a security review.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## What is in it
 
 | Layer | Module | Contents |
